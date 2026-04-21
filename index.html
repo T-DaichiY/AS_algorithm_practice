@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pseudocode.pro Practice Sets — Chapter 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1c23;
+    --paper: #f5f3ee;
+    --warm: #f0ebe0;
+    --border: #d8d0c4;
+    --accent: #c84b2f;
+    --accent2: #2f6ec8;
+    --accent3: #2f9e5a;
+    --accent4: #8b2fc8;
+    --muted: #6b6560;
+    --code-bg: #1e2030;
+    --code-text: #c8d0e0;
+    --yellow: #f5a623;
+    --tag-bg: #ede8df;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Mulish', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 52px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '{ }';
+    position: absolute;
+    right: 48px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Fira Code', monospace;
+    font-size: 7rem;
+    color: rgba(255,255,255,0.04);
+    font-weight: 500;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .header-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,75,47,0.2);
+    border: 1px solid rgba(200,75,47,0.4);
+    color: #f08070;
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 640px;
+  }
+  header h1 span { color: var(--accent); }
+  .header-sub {
+    margin-top: 14px;
+    color: rgba(245,243,238,0.55);
+    font-size: 14px;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .header-tags { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .htag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(245,243,238,0.7);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'Fira Code', monospace;
+  }
+
+  /* ── HOW-TO BANNER ── */
+  .how-to {
+    background: #fff8f0;
+    border-bottom: 2px solid var(--yellow);
+    padding: 18px 48px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .how-to .icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .how-to-text { font-size: 13.5px; line-height: 1.7; }
+  .how-to-text strong { color: var(--accent); }
+  .how-to-text a { color: var(--accent2); font-weight: 600; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--warm);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── MAIN ── */
+  .main { max-width: 1000px; margin: 0 auto; padding: 48px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .sec-head { margin-bottom: 36px; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.15; }
+  .sec-head h2 em { color: var(--accent); font-style: normal; }
+  .sec-head p { color: var(--muted); margin-top: 8px; font-size: 14px; max-width: 600px; }
+  .level-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .level { font-family: 'Fira Code', monospace; font-size: 11px; padding: 3px 10px; border-radius: 3px; font-weight: 500; }
+  .lv-easy { background: #e8f5ee; color: #1f7a43; border: 1px solid #b8dfca; }
+  .lv-med  { background: #fff3e0; color: #b86e00; border: 1px solid #f5d08c; }
+  .lv-hard { background: #fce8e6; color: #a02020; border: 1px solid #f0b8b2; }
+  .lv-ext  { background: #f0e8f8; color: #6a1fa0; border: 1px solid #d0b0f0; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--warm);
+  }
+  .q-num {
+    width: 34px; height: 34px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .q-title-wrap { flex: 1; }
+  .q-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .q-meta { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; align-items: center; }
+  .badge { font-family: 'Fira Code', monospace; font-size: 10.5px; padding: 2px 8px; border-radius: 3px; }
+
+  .q-body { padding: 22px 24px; }
+  .q-task { font-size: 14.5px; line-height: 1.8; color: var(--ink); margin-bottom: 16px; }
+  .q-task strong { font-weight: 600; }
+  .q-task code {
+    font-family: 'Fira Code', monospace;
+    font-size: 12.5px;
+    background: var(--tag-bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--accent2);
+  }
+
+  .req-list {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .req-list strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); display: block; margin-bottom: 8px; font-family: 'Syne', sans-serif; }
+  .req-list li { margin-left: 18px; margin-bottom: 4px; line-height: 1.7; }
+  .req-list li::marker { color: var(--accent); }
+
+  .expected {
+    background: #f0f8f4;
+    border: 1px solid #b8dfc8;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .expected strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #1f7a43; display: block; margin-bottom: 8px; font-family: 'Syne', sans-serif; }
+  .expected pre { font-family: 'Fira Code', monospace; font-size: 12.5px; line-height: 1.8; color: var(--ink); white-space: pre-wrap; }
+
+  /* ── TOGGLE BUTTONS ── */
+  .toggle-row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .tog-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    padding: 7px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tog-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tog-btn.hint-btn:hover { border-color: var(--yellow); color: #8a6000; }
+  .tog-btn.sol-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  /* ── HINT BOX ── */
+  .hint-box {
+    display: none;
+    margin-top: 14px;
+    background: #fffbea;
+    border: 1px solid #f5dca0;
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+  .hint-box strong { color: #8a6000; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; display: block; margin-bottom: 6px; }
+  .hint-box code { font-family: 'Fira Code', monospace; font-size: 12px; background: rgba(200,150,0,0.1); padding: 1px 5px; border-radius: 3px; }
+  .hint-box.open { display: block; }
+
+  /* ── SOLUTION BOX ── */
+  .sol-box {
+    display: none;
+    margin-top: 14px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #2a3050;
+  }
+  .sol-box.open { display: block; }
+  .sol-header {
+    background: #2a3050;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-label { font-family: 'Fira Code', monospace; font-size: 11px; color: #7090c0; text-transform: uppercase; letter-spacing: 1px; }
+  .copy-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #a0b8d0;
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .sol-code {
+    background: var(--code-bg);
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--code-text);
+    white-space: pre;
+  }
+
+  /* ── COPY TOAST ── */
+  #copy-toast {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 9999;
+  }
+  #copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ══════════════════════════════════════════
+     ENHANCED REFERENCE CARD STYLES  ← NEW
+  ══════════════════════════════════════════ */
+
+  .ref-card {
+    background: var(--code-bg);
+    border-radius: 10px;
+    margin-bottom: 36px;
+    overflow: hidden;
+    border: 1px solid #2a3050;
+  }
+
+  .ref-card-head {
+    background: #252840;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #2a3050;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ref-card-head h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #7090c0;
+  }
+  .ref-card-head .ref-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ref-pill {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    border: 1px solid;
+  }
+
+  .ref-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  @media(max-width:720px){ .ref-body { grid-template-columns: 1fr; } }
+
+  .ref-col {
+    padding: 22px 24px;
+    border-right: 1px solid #2a3050;
+  }
+  .ref-col:last-child { border-right: none; }
+
+  .ref-col-title {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #546e7a;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  /* Code block inside reference */
+  .ref-pre {
+    background: #161824;
+    border: 1px solid #2a3050;
+    border-radius: 6px;
+    padding: 16px 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--code-text);
+    overflow-x: auto;
+    white-space: pre;
+    margin-bottom: 14px;
+  }
+  .ref-pre:last-child { margin-bottom: 0; }
+
+  /* Colour tokens inside ref-pre */
+  .rk { color: #79b8ff; }          /* keyword */
+  .ri { color: #c8d0e0; }          /* identifier */
+  .rs { color: #98c379; }          /* string */
+  .rn { color: #f78c6c; }          /* number */
+  .ro { color: #f5c842; }          /* operator */
+  .rc { color: #546e7a; font-style: italic; } /* comment */
+  .rf { color: #c792ea; }          /* function */
+
+  /* Rule list inside ref-col */
+  .ref-rules { list-style: none; padding: 0; margin: 0; }
+  .ref-rules li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #2a3050;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #8090a8;
+  }
+  .ref-rules li:last-child { border-bottom: none; }
+  .ref-rules .ri-icon { flex-shrink: 0; width: 18px; }
+  .ref-rules code {
+    font-family: 'Fira Code', monospace;
+    font-size: 11.5px;
+    background: rgba(249,123,79,0.12);
+    color: #f78c6c;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .ref-rules strong { color: #c8d0e0; }
+
+  /* Formula highlight box */
+  .ref-formula {
+    background: rgba(47, 110, 200, 0.1);
+    border: 1px solid rgba(47, 110, 200, 0.3);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .ref-formula .formula-main {
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    color: #79b8ff;
+    font-weight: 500;
+  }
+  .ref-formula .formula-eg {
+    font-family: 'Fira Code', monospace;
+    font-size: 11.5px;
+    color: #546e7a;
+    margin-top: 5px;
+  }
+
+  /* Inline keyword label */
+  .kw-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(121,184,255,0.12);
+    color: #79b8ff;
+    margin-right: 4px;
+  }
+
+  /* Mode comparison mini-table */
+  .mode-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
+  .mode-table th { background: #1a1c28; color: #546e7a; font-family: 'Fira Code', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; padding: 7px 10px; border: 1px solid #2a3050; text-align: left; }
+  .mode-table td { padding: 7px 10px; border: 1px solid #2a3050; color: #8090a8; font-family: 'Fira Code', monospace; font-size: 11.5px; }
+  .mode-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .mode-table .safe { color: #98c379; }
+  .mode-table .warn { color: #f78c6c; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 28px; }
+
+  @media(max-width:600px) {
+    header { padding: 32px 22px 28px; }
+    header h1 { font-size: 1.9rem; }
+    .how-to { padding: 14px 22px; }
+    nav { padding: 0 12px; }
+    .main { padding: 28px 18px; }
+    .q-body, .q-header { padding: 16px 18px; }
+    .ref-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-chip">pseudocode.pro · Practice Sets</div>
+  <h1>Chapter 10<br><span>Pseudocode Practice</span></h1>
+  <p class="header-sub">Structured practice questions for pseudocode.pro — covering 2D Arrays, Linear Search, Bubble Sort, and File Handling. Designed for Cambridge AS Level 9618.</p>
+  <div class="header-tags">
+    <span class="htag">2D Arrays</span>
+    <span class="htag">Linear Search</span>
+    <span class="htag">Bubble Sort</span>
+    <span class="htag">File Handling</span>
+    <span class="htag">27 questions</span>
+    <span class="htag">AS Level 9618</span>
+  </div>
+</header>
+
+<div class="how-to">
+  <div class="icon">💡</div>
+  <div class="how-to-text">
+    <strong>How to use this with pseudocode.pro:</strong>
+    Open <a href="https://pseudocode.pro" target="_blank">pseudocode.pro</a> side by side with this page.
+    Read each task → type your pseudocode in the editor → run it to check output.
+    Use <strong>[ Show Hint ]</strong> if stuck, and <strong>[ Model Answer ]</strong> to compare your solution.
+    Always try yourself first — the learning is in the struggle! 💪
+  </div>
+</div>
+
+<nav>
+  <button class="tab active" onclick="showTab('2d')">① 2D Arrays</button>
+  <button class="tab" onclick="showTab('ls')">② Linear Search</button>
+  <button class="tab" onclick="showTab('bs')">③ Bubble Sort</button>
+  <button class="tab" onclick="showTab('fh')">④ File Handling</button>
+  <button class="tab" onclick="showTab('mixed')">⑤ Mixed Challenge</button>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 1 · 2D ARRAYS
+═══════════════════════════════════════════════════ -->
+<section id="sec-2d" class="section active">
+
+  <div class="sec-head">
+    <h2><em>2D Arrays</em> — Practice Set</h2>
+    <p>9 questions progressing from declaration through nested loops, data access, and real-world applications.</p>
+    <div class="level-row">
+      <span class="level lv-easy">Q1–Q3 Starter</span>
+      <span class="level lv-med">Q4–Q6 Core</span>
+      <span class="level lv-hard">Q7–Q9 Stretch</span>
+    </div>
+  </div>
+
+  <!-- ══ REFERENCE CARD — 2D ARRAYS ══ -->
+  <div class="ref-card">
+    <div class="ref-card-head">
+      <h3>📐 Reference — 2D Arrays</h3>
+      <div class="ref-pills">
+        <span class="ref-pill" style="border-color:#79b8ff44;color:#79b8ff;">Declaration</span>
+        <span class="ref-pill" style="border-color:#98c37944;color:#98c379;">Access</span>
+        <span class="ref-pill" style="border-color:#f5c84244;color:#f5c842;">Nested Loops</span>
+        <span class="ref-pill" style="border-color:#c792ea44;color:#c792ea;">Formula</span>
+      </div>
+    </div>
+    <div class="ref-body">
+
+      <!-- LEFT COL: Syntax examples -->
+      <div class="ref-col">
+        <span class="ref-col-title">① Declaration — always include both bounds</span>
+        <div class="ref-pre"><span class="rk">DECLARE</span> <span class="ri">arr</span> : <span class="rk">ARRAY</span>[<span class="ri">LBR</span>:<span class="ri">UBR</span>, <span class="ri">LBC</span>:<span class="ri">UBC</span>] <span class="rk">OF</span> <span class="rk">INTEGER</span>
+
+<span class="rc">// Example: 9 rows (0–8) × 3 cols (0–2) = 27 elements</span>
+<span class="rk">DECLARE</span> <span class="ri">myArray</span> : <span class="rk">ARRAY</span>[<span class="rn">0</span>:<span class="rn">8</span>, <span class="rn">0</span>:<span class="rn">2</span>] <span class="rk">OF</span> <span class="rk">INTEGER</span></div>
+
+        <span class="ref-col-title">② Access — [row, col] — row index ALWAYS first</span>
+        <div class="ref-pre"><span class="ri">myArray</span>[<span class="rn">2</span>, <span class="rn">1</span>] <span class="ro">←</span> <span class="rn">99</span>          <span class="rc">// write to row 2, col 1</span>
+<span class="rk">OUTPUT</span> <span class="ri">myArray</span>[<span class="rn">0</span>, <span class="rn">0</span>]         <span class="rc">// read from row 0, col 0</span></div>
+
+        <span class="ref-col-title">③ Nested FOR loop — fill all cells</span>
+        <div class="ref-pre"><span class="rk">DECLARE</span> <span class="ri">r</span>, <span class="ri">c</span> : <span class="rk">INTEGER</span>
+
+<span class="rk">FOR</span> <span class="ri">r</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="rn">8</span>              <span class="rc">// outer loop = rows</span>
+    <span class="rk">FOR</span> <span class="ri">c</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="rn">2</span>          <span class="rc">// inner loop = columns</span>
+        <span class="rk">INPUT</span> <span class="ri">myArray</span>[<span class="ri">r</span>, <span class="ri">c</span>]
+    <span class="rk">NEXT</span> <span class="ri">c</span>
+<span class="rk">NEXT</span> <span class="ri">r</span></div>
+
+        <span class="ref-col-title">④ Accumulator pattern — row sum</span>
+        <div class="ref-pre"><span class="rk">FOR</span> <span class="ri">r</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="rn">8</span>
+    <span class="ri">rowSum</span> <span class="ro">←</span> <span class="rn">0</span>               <span class="rc">// reset each row</span>
+    <span class="rk">FOR</span> <span class="ri">c</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="rn">2</span>
+        <span class="ri">rowSum</span> <span class="ro">←</span> <span class="ri">rowSum</span> <span class="ro">+</span> <span class="ri">myArray</span>[<span class="ri">r</span>, <span class="ri">c</span>]
+    <span class="rk">NEXT</span> <span class="ri">c</span>
+    <span class="rk">OUTPUT</span> <span class="rs">"Row "</span>, <span class="ri">r</span>, <span class="rs">" sum: "</span>, <span class="ri">rowSum</span>
+<span class="rk">NEXT</span> <span class="ri">r</span></div>
+
+        <span class="ref-col-title">⑤ Column average — swap loop order</span>
+        <div class="ref-pre"><span class="rk">FOR</span> <span class="ri">c</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="rn">2</span>              <span class="rc">// outer = columns</span>
+    <span class="ri">colSum</span> <span class="ro">←</span> <span class="rn">0</span>
+    <span class="rk">FOR</span> <span class="ri">r</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="rn">8</span>          <span class="rc">// inner = rows</span>
+        <span class="ri">colSum</span> <span class="ro">←</span> <span class="ri">colSum</span> <span class="ro">+</span> <span class="ri">myArray</span>[<span class="ri">r</span>, <span class="ri">c</span>]
+    <span class="rk">NEXT</span> <span class="ri">r</span>
+    <span class="ri">avg</span> <span class="ro">←</span> <span class="ri">colSum</span> <span class="ro">/</span> <span class="rn">9</span>
+    <span class="rk">OUTPUT</span> <span class="rs">"Col "</span>, <span class="ri">c</span>, <span class="rs">" avg: "</span>, <span class="ri">avg</span>
+<span class="rk">NEXT</span> <span class="ri">c</span></div>
+      </div>
+
+      <!-- RIGHT COL: Formula + rules -->
+      <div class="ref-col">
+        <span class="ref-col-title">⑥ Element count formula</span>
+        <div class="ref-formula">
+          <div class="formula-main">Total = (UBR − LBR + 1) × (UBC − LBC + 1)</div>
+          <div class="formula-eg">ARRAY[0:8, 0:2] → (8−0+1) × (2−0+1) = 9 × 3 = 27</div>
+          <div class="formula-eg">ARRAY[1:5, 0:3] → (5−1+1) × (3−0+1) = 5 × 4 = 20</div>
+        </div>
+
+        <span class="ref-col-title">⑦ Find maximum — nested loop pattern</span>
+        <div class="ref-pre"><span class="ri">maxVal</span> <span class="ro">←</span> <span class="ri">arr</span>[<span class="rn">0</span>, <span class="rn">0</span>]    <span class="rc">// assume first is max</span>
+<span class="ri">maxRow</span> <span class="ro">←</span> <span class="rn">0</span>
+<span class="ri">maxCol</span> <span class="ro">←</span> <span class="rn">0</span>
+
+<span class="rk">FOR</span> <span class="ri">r</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="ri">UBR</span>
+    <span class="rk">FOR</span> <span class="ri">c</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="ri">UBC</span>
+        <span class="rk">IF</span> <span class="ri">arr</span>[<span class="ri">r</span>, <span class="ri">c</span>] <span class="ro">&gt;</span> <span class="ri">maxVal</span>
+        <span class="rk">THEN</span>
+            <span class="ri">maxVal</span> <span class="ro">←</span> <span class="ri">arr</span>[<span class="ri">r</span>, <span class="ri">c</span>]
+            <span class="ri">maxRow</span> <span class="ro">←</span> <span class="ri">r</span>
+            <span class="ri">maxCol</span> <span class="ro">←</span> <span class="ri">c</span>
+        <span class="rk">ENDIF</span>
+    <span class="rk">NEXT</span> <span class="ri">c</span>
+<span class="rk">NEXT</span> <span class="ri">r</span></div>
+
+        <span class="ref-col-title">⑧ Key rules &amp; pitfalls</span>
+        <ul class="ref-rules">
+          <li><span class="ri-icon">✅</span><span>Outer loop = <strong>rows</strong>, inner loop = <strong>columns</strong></span></li>
+          <li><span class="ri-icon">✅</span><span>Reset accumulators (<code>sum ← 0</code>) at the <strong>start of each outer</strong> iteration</span></li>
+          <li><span class="ri-icon">✅</span><span>For column operations, <strong>swap loop order</strong>: outer = col, inner = row</span></li>
+          <li><span class="ri-icon">⚠️</span><span>Pseudocode: <code>arr[r, c]</code> — Python: <code>arr[r][c]</code> (two brackets!)</span></li>
+          <li><span class="ri-icon">⚠️</span><span>Bounds are <strong>inclusive</strong>: <code>[0:2]</code> = 3 elements (0, 1, 2)</span></li>
+          <li><span class="ri-icon">⚠️</span><span>All elements must be the <strong>same data type</strong></span></li>
+          <li><span class="ri-icon">⚠️</span><span>Declare <code>r, c</code> as INTEGER — they are loop counters</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="2d-q1">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">1</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Declare and Assign</div>
+        <div class="q-meta">
+          <span class="badge lv-easy">Starter</span>
+          <span class="badge" style="background:#e8f0f8;color:#2f6ec8;border:1px solid #b8d0f0;">Declaration · Assignment</span>
+        </div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Declare a 2D integer array called <code>scores</code> with <strong>3 rows</strong> (index 0 to 2) and <strong>4 columns</strong> (index 0 to 3).<br><br>
+        Then assign the following values:<br>
+        • Row 0, Col 0 → <code>85</code><br>
+        • Row 1, Col 2 → <code>92</code><br>
+        • Row 2, Col 3 → <code>78</code><br><br>
+        Finally, output all three values with suitable labels.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Row 0 Col 0: 85
+Row 1 Col 2: 92
+Row 2 Col 3: 78</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q1')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q1')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q1">
+        <strong>Hint</strong>
+        Declaration: <code>DECLARE scores : ARRAY[0:2, 0:3] OF INTEGER</code><br>
+        Assignment: <code>scores[0, 0] ← 85</code><br>
+        Output: <code>OUTPUT "Row 0 Col 0: ", scores[0, 0]</code>
+      </div>
+      <div class="sol-box" id="sol-2d-q1">
+        <div class="sol-header">
+          <span class="sol-label">Model Answer — pseudocode.pro</span>
+          <button class="copy-btn" onclick="copyCode('2d-q1')">Copy</button>
+        </div>
+        <div class="sol-code" id="code-2d-q1">DECLARE scores : ARRAY[0:2, 0:3] OF INTEGER
+
+scores[0, 0] ← 85
+scores[1, 2] ← 92
+scores[2, 3] ← 78
+
+OUTPUT "Row 0 Col 0: ", scores[0, 0]
+OUTPUT "Row 1 Col 2: ", scores[1, 2]
+OUTPUT "Row 2 Col 3: ", scores[2, 3]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="2d-q2">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">2</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Count Total Elements</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#e8f0f8;color:#2f6ec8;border:1px solid #b8d0f0;">Calculation</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Declare a 2D array <code>grid</code> with bounds <code>ARRAY[1:5, 0:3] OF INTEGER</code>.<br><br>
+        Without using a loop, calculate and output the number of rows, number of columns, and total number of elements. Store each result in a variable.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Rows: 5
+Columns: 4
+Total elements: 20</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q2')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q2')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q2">
+        <strong>Hint</strong>
+        Rows = UBR − LBR + 1 = 5 − 1 + 1 = 5<br>
+        Columns = UBC − LBC + 1 = 3 − 0 + 1 = 4<br>
+        Total = numRows * numCols
+      </div>
+      <div class="sol-box" id="sol-2d-q2">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q2')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q2">DECLARE grid : ARRAY[1:5, 0:3] OF INTEGER
+DECLARE numRows, numCols, total : INTEGER
+
+numRows ← 5 - 1 + 1
+numCols ← 3 - 0 + 1
+total ← numRows * numCols
+
+OUTPUT "Rows: ", numRows
+OUTPUT "Columns: ", numCols
+OUTPUT "Total elements: ", total</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="2d-q3">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">3</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Fill with a Nested Loop</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#e8f0f8;color:#2f6ec8;border:1px solid #b8d0f0;">Nested FOR loop</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Declare a 2D integer array <code>table</code> with 3 rows (0–2) and 3 columns (0–2).<br><br>
+        Use a nested FOR loop to fill every cell with <code>row * 10 + col</code>. (So <code>table[1, 2]</code> = 12.)<br><br>
+        Then output each row on a new line with values separated by spaces.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>0 1 2
+10 11 12
+20 21 22</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q3')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q3')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q3">
+        <strong>Hint</strong>
+        Outer loop: <code>FOR r ← 0 TO 2</code> · Inner loop: <code>FOR c ← 0 TO 2</code><br>
+        Assignment inside inner loop: <code>table[r, c] ← r * 10 + c</code><br>
+        After printing a row: use <code>OUTPUT ""</code> to move to a new line.
+      </div>
+      <div class="sol-box" id="sol-2d-q3">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q3')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q3">DECLARE table : ARRAY[0:2, 0:2] OF INTEGER
+DECLARE r, c : INTEGER
+
+FOR r ← 0 TO 2
+    FOR c ← 0 TO 2
+        table[r, c] ← r * 10 + c
+    NEXT c
+NEXT r
+
+FOR r ← 0 TO 2
+    FOR c ← 0 TO 2
+        OUTPUT table[r, c], " "
+    NEXT c
+    OUTPUT ""
+NEXT r</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="2d-q4">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">4</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Input and Store a 2D Grid</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">INPUT · Nested loop</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Ask the user to enter <strong>6 integer values</strong> into a 2D array <code>myGrid</code> with 2 rows (0–1) and 3 columns (0–2). Use prompts showing row and column. After input, output the entire grid row by row.
+      </p>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q4')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q4')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q4">
+        <strong>Hint</strong>
+        Prompt: <code>OUTPUT "Enter value for [", r, "][", c, "]: "</code><br>
+        After the inner NEXT, add <code>OUTPUT ""</code> to start a new line per row.
+      </div>
+      <div class="sol-box" id="sol-2d-q4">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q4')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q4">DECLARE myGrid : ARRAY[0:1, 0:2] OF INTEGER
+DECLARE r, c : INTEGER
+
+FOR r ← 0 TO 1
+    FOR c ← 0 TO 2
+        OUTPUT "Enter value for [", r, "][", c, "]: "
+        INPUT myGrid[r, c]
+    NEXT c
+NEXT r
+
+OUTPUT "Grid contents:"
+FOR r ← 0 TO 1
+    FOR c ← 0 TO 2
+        OUTPUT myGrid[r, c], " "
+    NEXT c
+    OUTPUT ""
+NEXT r</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="2d-q5">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">5</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Row Sum Calculator</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">Accumulator · Nested loop</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Hard-code the array <code>data</code> (bounds [0:2, 0:3]):<br>
+        Row 0: 10, 20, 30, 40 · Row 1: 5, 15, 25, 35 · Row 2: 2, 4, 6, 8<br><br>
+        Calculate and output the <strong>sum of each row</strong>.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Row 0 sum: 100
+Row 1 sum: 80
+Row 2 sum: 20</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q5')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q5')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q5">
+        <strong>Hint</strong>
+        Reset <code>rowSum ← 0</code> at the START of each outer loop (each row).<br>
+        Accumulate inside inner loop. Output after inner NEXT, before outer NEXT.
+      </div>
+      <div class="sol-box" id="sol-2d-q5">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q5')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q5">DECLARE data : ARRAY[0:2, 0:3] OF INTEGER
+DECLARE r, c, rowSum : INTEGER
+
+data[0, 0] ← 10
+data[0, 1] ← 20
+data[0, 2] ← 30
+data[0, 3] ← 40
+data[1, 0] ← 5
+data[1, 1] ← 15
+data[1, 2] ← 25
+data[1, 3] ← 35
+data[2, 0] ← 2
+data[2, 1] ← 4
+data[2, 2] ← 6
+data[2, 3] ← 8
+
+FOR r ← 0 TO 2
+    rowSum ← 0
+    FOR c ← 0 TO 3
+        rowSum ← rowSum + data[r, c]
+    NEXT c
+    OUTPUT "Row ", r, " sum: ", rowSum
+NEXT r</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="2d-q6">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">6</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Find the Maximum Value</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">Search · Nested loop</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Using the same <code>data</code> array from Q5, find and output the <strong>maximum value</strong> in the entire 2D array, plus its <strong>row and column</strong>.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Maximum value: 40
+Located at row: 0, col: 3</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q6')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q6')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q6">
+        <strong>Hint</strong>
+        Start: <code>maxVal ← data[0, 0]</code>, <code>maxRow ← 0</code>, <code>maxCol ← 0</code><br>
+        Inside nested loop: <code>IF data[r, c] &gt; maxVal THEN</code> update all three.
+      </div>
+      <div class="sol-box" id="sol-2d-q6">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q6')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q6">DECLARE data : ARRAY[0:2, 0:3] OF INTEGER
+DECLARE r, c, maxRow, maxCol, maxVal : INTEGER
+
+data[0, 0] ← 10
+data[0, 1] ← 20
+data[0, 2] ← 30
+data[0, 3] ← 40
+data[1, 0] ← 5
+data[1, 1] ← 15
+data[1, 2] ← 25
+data[1, 3] ← 35
+data[2, 0] ← 2
+data[2, 1] ← 4
+data[2, 2] ← 6
+data[2, 3] ← 8
+
+maxVal ← data[0, 0]
+maxRow ← 0
+maxCol ← 0
+
+FOR r ← 0 TO 2
+    FOR c ← 0 TO 3
+        IF data[r, c] > maxVal
+        THEN
+            maxVal ← data[r, c]
+            maxRow ← r
+            maxCol ← c
+        ENDIF
+    NEXT c
+NEXT r
+
+OUTPUT "Maximum value: ", maxVal
+OUTPUT "Located at row: ", maxRow, ", col: ", maxCol</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="2d-q7">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">7</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Count Values Above Threshold</div>
+        <div class="q-meta"><span class="badge lv-hard">Stretch</span><span class="badge" style="background:#fce8e6;color:#a02020;border:1px solid #f0b8b2;">Counter · Condition</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Using the textbook's <code>myArray</code> (bounds [0:8, 0:2]) from Figure 10.2, ask the user for a threshold and count how many values are <strong>greater than</strong> that threshold.
+      </p>
+      <div class="expected">
+        <strong>Expected Output (threshold = 50)</strong>
+        <pre>Enter threshold: 50
+Values above 50: 8</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q7')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q7')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q7">
+        <strong>Hint</strong>
+        Declare <code>count ← 0</code> before the loops.<br>
+        Inside: <code>IF myArray[r, c] &gt; threshold THEN count ← count + 1</code>
+      </div>
+      <div class="sol-box" id="sol-2d-q7">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q7')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q7">DECLARE myArray : ARRAY[0:8, 0:2] OF INTEGER
+DECLARE r, c, threshold, count : INTEGER
+
+myArray[0, 0] ← 27
+myArray[0, 1] ← 31
+myArray[0, 2] ← 17
+myArray[1, 0] ← 19
+myArray[1, 1] ← 67
+myArray[1, 2] ← 48
+myArray[2, 0] ← 36
+myArray[2, 1] ← 98
+myArray[2, 2] ← 29
+myArray[3, 0] ← 42
+myArray[3, 1] ← 22
+myArray[3, 2] ← 95
+myArray[4, 0] ← 16
+myArray[4, 1] ← 35
+myArray[4, 2] ← 61
+myArray[5, 0] ← 89
+myArray[5, 1] ← 46
+myArray[5, 2] ← 47
+myArray[6, 0] ← 21
+myArray[6, 1] ← 71
+myArray[6, 2] ← 28
+myArray[7, 0] ← 16
+myArray[7, 1] ← 23
+myArray[7, 2] ← 13
+myArray[8, 0] ← 55
+myArray[8, 1] ← 11
+myArray[8, 2] ← 77
+
+OUTPUT "Enter threshold: "
+INPUT threshold
+count ← 0
+
+FOR r ← 0 TO 8
+    FOR c ← 0 TO 2
+        IF myArray[r, c] > threshold
+        THEN
+            count ← count + 1
+        ENDIF
+    NEXT c
+NEXT r
+
+OUTPUT "Values above ", threshold, ": ", count</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="2d-q8">
+    <div class="q-header">
+      <div class="q-num" style="background:#c84b2f;">8</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Column Average</div>
+        <div class="q-meta"><span class="badge lv-hard">Stretch</span><span class="badge" style="background:#fce8e6;color:#a02020;border:1px solid #f0b8b2;">REAL · Column traversal</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Using the same <code>myArray</code> (9 rows × 3 cols) from Q7, calculate and output the <strong>average of each column</strong> as a REAL number.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Column 0 average: 35.67
+Column 1 average: 44.89
+Column 2 average: 48.56</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('2d-q8')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('2d-q8')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-2d-q8">
+        <strong>Hint</strong>
+        Outer loop = columns, inner loop = rows (swap the order!).<br>
+        <code>colSum : REAL</code>, reset to 0 each column. Divide by 9 after inner loop.
+      </div>
+      <div class="sol-box" id="sol-2d-q8">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('2d-q8')">Copy</button></div>
+        <div class="sol-code" id="code-2d-q8">DECLARE myArray : ARRAY[0:8, 0:2] OF INTEGER
+DECLARE r, c : INTEGER
+DECLARE colSum, avg : REAL
+
+myArray[0, 0] ← 27
+myArray[0, 1] ← 31
+myArray[0, 2] ← 17
+myArray[1, 0] ← 19
+myArray[1, 1] ← 67
+myArray[1, 2] ← 48
+myArray[2, 0] ← 36
+myArray[2, 1] ← 98
+myArray[2, 2] ← 29
+myArray[3, 0] ← 42
+myArray[3, 1] ← 22
+myArray[3, 2] ← 95
+myArray[4, 0] ← 16
+myArray[4, 1] ← 35
+myArray[4, 2] ← 61
+myArray[5, 0] ← 89
+myArray[5, 1] ← 46
+myArray[5, 2] ← 47
+myArray[6, 0] ← 21
+myArray[6, 1] ← 71
+myArray[6, 2] ← 28
+myArray[7, 0] ← 16
+myArray[7, 1] ← 23
+myArray[7, 2] ← 13
+myArray[8, 0] ← 55
+myArray[8, 1] ← 11
+myArray[8, 2] ← 77
+
+FOR c ← 0 TO 2
+    colSum ← 0
+    FOR r ← 0 TO 8
+        colSum ← colSum + myArray[r, c]
+    NEXT r
+    avg ← colSum / 9
+    OUTPUT "Column ", c, " average: ", avg
+NEXT c</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 2 · LINEAR SEARCH
+═══════════════════════════════════════════════════ -->
+<section id="sec-ls" class="section">
+  <div class="sec-head">
+    <h2><em>Linear Search</em> — Practice Set</h2>
+    <p>6 questions from basic search to counting duplicates, string search, and repeated searches.</p>
+    <div class="level-row">
+      <span class="level lv-easy">Q1–Q2 Starter</span>
+      <span class="level lv-med">Q3–Q5 Core</span>
+      <span class="level lv-hard">Q6 Stretch</span>
+    </div>
+  </div>
+
+  <!-- ══ REFERENCE CARD — LINEAR SEARCH ══ -->
+  <div class="ref-card">
+    <div class="ref-card-head">
+      <h3>🔍 Reference — Linear Search</h3>
+      <div class="ref-pills">
+        <span class="ref-pill" style="border-color:#79b8ff44;color:#79b8ff;">REPEAT…UNTIL</span>
+        <span class="ref-pill" style="border-color:#98c37944;color:#98c379;">BOOLEAN flag</span>
+        <span class="ref-pill" style="border-color:#f5c84244;color:#f5c842;">Two-condition stop</span>
+        <span class="ref-pill" style="border-color:#c792ea44;color:#c792ea;">foundAt</span>
+      </div>
+    </div>
+    <div class="ref-body">
+
+      <!-- LEFT: Full algorithm -->
+      <div class="ref-col">
+        <span class="ref-col-title">① Complete linear search — with index tracking</span>
+        <div class="ref-pre"><span class="rk">DECLARE</span> <span class="ri">myList</span>    : <span class="rk">ARRAY</span>[<span class="rn">0</span>:<span class="rn">8</span>] <span class="rk">OF</span> <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">upperBound</span> : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">lowerBound</span> : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">index</span>      : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">item</span>       : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">foundAt</span>    : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">found</span>      : <span class="rk">BOOLEAN</span>
+
+<span class="ri">upperBound</span> <span class="ro">←</span> <span class="rn">8</span>
+<span class="ri">lowerBound</span> <span class="ro">←</span> <span class="rn">0</span>
+
+<span class="rk">OUTPUT</span> <span class="rs">"Enter item to search for: "</span>
+<span class="rk">INPUT</span> <span class="ri">item</span>
+
+<span class="ri">found</span>   <span class="ro">←</span> <span class="rk">FALSE</span>
+<span class="ri">index</span>   <span class="ro">←</span> <span class="ri">lowerBound</span>
+<span class="ri">foundAt</span> <span class="ro">←</span> <span class="ro">-</span><span class="rn">1</span>          <span class="rc">// -1 means not found yet</span>
+
+<span class="rk">REPEAT</span>
+    <span class="rk">IF</span> <span class="ri">item</span> <span class="ro">=</span> <span class="ri">myList</span>[<span class="ri">index</span>]
+    <span class="rk">THEN</span>
+        <span class="ri">found</span>   <span class="ro">←</span> <span class="rk">TRUE</span>
+        <span class="ri">foundAt</span> <span class="ro">←</span> <span class="ri">index</span>   <span class="rc">// save BEFORE incrementing</span>
+    <span class="rk">ENDIF</span>
+    <span class="ri">index</span> <span class="ro">←</span> <span class="ri">index</span> <span class="ro">+</span> <span class="rn">1</span>
+<span class="rk">UNTIL</span> (<span class="ri">found</span> <span class="ro">=</span> <span class="rk">TRUE</span>) <span class="rk">OR</span> (<span class="ri">index</span> <span class="ro">&gt;</span> <span class="ri">upperBound</span>)
+
+<span class="rk">IF</span> <span class="ri">found</span>
+<span class="rk">THEN</span>
+    <span class="rk">OUTPUT</span> <span class="rs">"Item found at index: "</span>, <span class="ri">foundAt</span>
+<span class="rk">ELSE</span>
+    <span class="rk">OUTPUT</span> <span class="rs">"Item not found"</span>
+<span class="rk">ENDIF</span></div>
+
+        <span class="ref-col-title">② Count ALL occurrences — use FOR, not REPEAT</span>
+        <div class="ref-pre"><span class="ri">count</span> <span class="ro">←</span> <span class="rn">0</span>
+
+<span class="rk">FOR</span> <span class="ri">index</span> <span class="ro">←</span> <span class="rn">0</span> <span class="rk">TO</span> <span class="ri">upperBound</span>
+    <span class="rk">IF</span> <span class="ri">myList</span>[<span class="ri">index</span>] <span class="ro">=</span> <span class="ri">item</span>
+    <span class="rk">THEN</span>
+        <span class="ri">count</span> <span class="ro">←</span> <span class="ri">count</span> <span class="ro">+</span> <span class="rn">1</span>
+        <span class="rk">OUTPUT</span> <span class="rs">"Found at index: "</span>, <span class="ri">index</span>
+    <span class="rk">ENDIF</span>
+<span class="rk">NEXT</span> <span class="ri">index</span>
+
+<span class="rk">OUTPUT</span> <span class="rs">"Total found: "</span>, <span class="ri">count</span></div>
+      </div>
+
+      <!-- RIGHT: Rules, explanation, variables -->
+      <div class="ref-col">
+        <span class="ref-col-title">③ Why TWO conditions in UNTIL?</span>
+        <div class="ref-pre"><span class="rk">UNTIL</span> (<span class="ri">found</span> <span class="ro">=</span> <span class="rk">TRUE</span>) <span class="rk">OR</span> (<span class="ri">index</span> <span class="ro">&gt;</span> <span class="ri">upperBound</span>)
+
+<span class="rc">// Condition 1: found = TRUE</span>
+<span class="rc">//   Stops immediately on match → efficient</span>
+<span class="rc">//   Without it: keeps searching after finding!</span>
+
+<span class="rc">// Condition 2: index > upperBound</span>
+<span class="rc">//   Stops when past the last element</span>
+<span class="rc">//   Without it: infinite loop or crash</span></div>
+
+        <span class="ref-col-title">④ Required variables</span>
+        <div class="ref-pre"><span class="ri">found</span>      : <span class="rk">BOOLEAN</span>  <span class="rc">// flag, starts FALSE</span>
+<span class="ri">index</span>      : <span class="rk">INTEGER</span>  <span class="rc">// current position</span>
+<span class="ri">item</span>       : <span class="rk">INTEGER</span>  <span class="rc">// value to find</span>
+<span class="ri">foundAt</span>    : <span class="rk">INTEGER</span>  <span class="rc">// position of match</span>
+<span class="ri">upperBound</span> : <span class="rk">INTEGER</span>  <span class="rc">// last index (e.g. 8)</span>
+<span class="ri">lowerBound</span> : <span class="rk">INTEGER</span>  <span class="rc">// first index (e.g. 0)</span></div>
+
+        <span class="ref-col-title">⑤ Key rules &amp; pitfalls</span>
+        <ul class="ref-rules">
+          <li><span class="ri-icon">✅</span><span>Always initialise: <code>found ← FALSE</code> and <code>index ← lowerBound</code></span></li>
+          <li><span class="ri-icon">✅</span><span>Save <code>foundAt ← index</code> <strong>inside</strong> the IF, before <code>index ← index + 1</code></span></li>
+          <li><span class="ri-icon">✅</span><span>Use <code>REPEAT…UNTIL</code> for stop-at-first-match; use <code>FOR</code> to count all matches</span></li>
+          <li><span class="ri-icon">⚠️</span><span>After the loop, <code>index</code> has been incremented — do NOT use it as the position</span></li>
+          <li><span class="ri-icon">⚠️</span><span>Best case: 1 comparison · Worst case: n comparisons (O(n))</span></li>
+          <li><span class="ri-icon">⚠️</span><span>For STRING search, change data types but logic is identical</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LS Q1 -->
+  <div class="q-card" id="ls-q1">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f6ec8;">1</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Basic Search — Found or Not Found</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#e8f0f8;color:#2f6ec8;border:1px solid #b8d0f0;">REPEAT…UNTIL · BOOLEAN flag</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Declare and populate <code>myList</code>: [27, 19, 36, 42, 16, 89, 21, 16, 55] (bounds [0:8]).<br><br>
+        Ask the user to input an integer. Use a linear search with REPEAT…UNTIL. Output <code>"Item found"</code> or <code>"Item not found"</code>.
+      </p>
+      <div class="expected">
+        <strong>Expected Output (searching for 89)</strong>
+        <pre>Enter item to search for: 89
+Item found</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('ls-q1')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('ls-q1')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-ls-q1">
+        <strong>Hint</strong>
+        1. DECLARE all variables including <code>found : BOOLEAN</code><br>
+        2. <code>found ← FALSE</code>, <code>index ← lowerBound</code><br>
+        3. REPEAT → IF match → found ← TRUE → ENDIF → index ← index + 1 → UNTIL (found = TRUE) OR (index > upperBound)
+      </div>
+      <div class="sol-box" id="sol-ls-q1">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('ls-q1')">Copy</button></div>
+        <div class="sol-code" id="code-ls-q1">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE upperBound, lowerBound, index, item : INTEGER
+DECLARE found : BOOLEAN
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+upperBound ← 8
+lowerBound ← 0
+
+OUTPUT "Enter item to search for: "
+INPUT item
+
+found ← FALSE
+index ← lowerBound
+
+REPEAT
+    IF item = myList[index]
+    THEN
+        found ← TRUE
+    ENDIF
+    index ← index + 1
+UNTIL (found = TRUE) OR (index > upperBound)
+
+IF found
+THEN
+    OUTPUT "Item found"
+ELSE
+    OUTPUT "Item not found"
+ENDIF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LS Q2 -->
+  <div class="q-card" id="ls-q2">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f6ec8;">2</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Report the Index Position</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#e8f0f8;color:#2f6ec8;border:1px solid #b8d0f0;">Index tracking</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Extend Q1 so that when found, the program also outputs the <strong>index position</strong> of the match. Track the position separately using a <code>foundAt</code> variable.
+      </p>
+      <div class="expected">
+        <strong>Expected Output (searching for 89)</strong>
+        <pre>Enter item to search for: 89
+Item found at index: 5</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('ls-q2')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('ls-q2')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-ls-q2">
+        <strong>Hint</strong>
+        Declare <code>foundAt : INTEGER</code>, initialise to <code>-1</code>.<br>
+        Inside the IF block: <code>foundAt ← index</code> — save BEFORE <code>index ← index + 1</code> runs.
+      </div>
+      <div class="sol-box" id="sol-ls-q2">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('ls-q2')">Copy</button></div>
+        <div class="sol-code" id="code-ls-q2">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE upperBound, lowerBound, index, item, foundAt : INTEGER
+DECLARE found : BOOLEAN
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+upperBound ← 8
+lowerBound ← 0
+
+OUTPUT "Enter item to search for: "
+INPUT item
+
+found   ← FALSE
+index   ← lowerBound
+foundAt ← -1
+
+REPEAT
+    IF item = myList[index]
+    THEN
+        found   ← TRUE
+        foundAt ← index
+    ENDIF
+    index ← index + 1
+UNTIL (found = TRUE) OR (index > upperBound)
+
+IF found
+THEN
+    OUTPUT "Item found at index: ", foundAt
+ELSE
+    OUTPUT "Item not found"
+ENDIF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LS Q3 -->
+  <div class="q-card" id="ls-q3">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f6ec8;">3</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Count All Occurrences</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">Counter · Full traversal</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        myList contains <code>16</code> twice (at indices 4 and 7). Modify the search to:<br>
+        • Use a <strong>FOR loop</strong> (not REPEAT…UNTIL) so all elements are always checked<br>
+        • Count and output ALL occurrences and their index positions
+      </p>
+      <div class="expected">
+        <strong>Expected Output (searching for 16)</strong>
+        <pre>Enter item to search for: 16
+Found at index: 4
+Found at index: 7
+Found 2 occurrence(s)</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('ls-q3')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('ls-q3')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-ls-q3">
+        <strong>Hint</strong>
+        FOR loop checks every element without stopping early.<br>
+        Use a counter: <code>count ← 0</code>. Increment inside the IF block. Output count after the loop.
+      </div>
+      <div class="sol-box" id="sol-ls-q3">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('ls-q3')">Copy</button></div>
+        <div class="sol-code" id="code-ls-q3">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE index, item, count : INTEGER
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+OUTPUT "Enter item to search for: "
+INPUT item
+count ← 0
+
+FOR index ← 0 TO 8
+    IF myList[index] = item
+    THEN
+        count ← count + 1
+        OUTPUT "Found at index: ", index
+    ENDIF
+NEXT index
+
+OUTPUT "Found ", count, " occurrence(s)"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LS Q4 -->
+  <div class="q-card" id="ls-q4">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f6ec8;">4</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Search a String Array</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">STRING type</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Declare STRING array <code>names</code> (bounds [0:4]): <code>"Ali"</code>, <code>"Sara"</code>, <code>"Tom"</code>, <code>"Mia"</code>, <code>"Ben"</code>.<br><br>
+        Ask for a name, search for it, output its position if found, or <code>"Name not in list"</code>.
+      </p>
+      <div class="expected">
+        <strong>Expected Output (searching for "Mia")</strong>
+        <pre>Enter name to search: Mia
+Mia found at position: 3</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('ls-q4')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('ls-q4')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-ls-q4">
+        <strong>Hint</strong>
+        Change types: <code>DECLARE names : ARRAY[0:4] OF STRING</code> and <code>DECLARE searchName : STRING</code><br>
+        The search logic is identical — string comparison uses <code>=</code> the same way.
+      </div>
+      <div class="sol-box" id="sol-ls-q4">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('ls-q4')">Copy</button></div>
+        <div class="sol-code" id="code-ls-q4">DECLARE names : ARRAY[0:4] OF STRING
+DECLARE searchName : STRING
+DECLARE index, foundAt : INTEGER
+DECLARE found : BOOLEAN
+
+names[0] ← "Ali"
+names[1] ← "Sara"
+names[2] ← "Tom"
+names[3] ← "Mia"
+names[4] ← "Ben"
+
+OUTPUT "Enter name to search: "
+INPUT searchName
+
+found   ← FALSE
+index   ← 0
+foundAt ← -1
+
+REPEAT
+    IF names[index] = searchName
+    THEN
+        found   ← TRUE
+        foundAt ← index
+    ENDIF
+    index ← index + 1
+UNTIL (found = TRUE) OR (index > 4)
+
+IF found
+THEN
+    OUTPUT searchName, " found at position: ", foundAt
+ELSE
+    OUTPUT "Name not in list"
+ENDIF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LS Q5 -->
+  <div class="q-card" id="ls-q5">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f6ec8;">5</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Repeated Search Loop</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">Outer REPEAT loop</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Using myList from Q1, let the user search repeatedly. After each result ask <code>"Search again? (YES/NO)"</code>. Stop when they type <code>"NO"</code>.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Enter item to search for: 89
+Item found at index: 5
+Search again? (YES/NO): YES
+Enter item to search for: 99
+Item not found
+Search again? (YES/NO): NO
+Goodbye!</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('ls-q5')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('ls-q5')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-ls-q5">
+        <strong>Hint</strong>
+        Wrap the whole search in an outer REPEAT…UNTIL.<br>
+        Declare <code>again : STRING</code>. After each result: <code>INPUT again</code>. Outer UNTIL: <code>again = "NO"</code>
+      </div>
+      <div class="sol-box" id="sol-ls-q5">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('ls-q5')">Copy</button></div>
+        <div class="sol-code" id="code-ls-q5">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE index, item, foundAt : INTEGER
+DECLARE found : BOOLEAN
+DECLARE again : STRING
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+REPEAT
+    OUTPUT "Enter item to search for: "
+    INPUT item
+
+    found   ← FALSE
+    index   ← 0
+    foundAt ← -1
+
+    REPEAT
+        IF myList[index] = item
+        THEN
+            found   ← TRUE
+            foundAt ← index
+        ENDIF
+        index ← index + 1
+    UNTIL (found = TRUE) OR (index > 8)
+
+    IF found
+    THEN
+        OUTPUT "Item found at index: ", foundAt
+    ELSE
+        OUTPUT "Item not found"
+    ENDIF
+
+    OUTPUT "Search again? (YES/NO): "
+    INPUT again
+UNTIL again = "NO"
+
+OUTPUT "Goodbye!"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LS Q6 -->
+  <div class="q-card" id="ls-q6">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f6ec8;">6</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Find Minimum Value</div>
+        <div class="q-meta"><span class="badge lv-hard">Stretch</span><span class="badge" style="background:#fce8e6;color:#a02020;border:1px solid #f0b8b2;">Min tracking</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Using myList, find and output the <strong>minimum value</strong> and its <strong>index position</strong>. Use a FOR loop. Do NOT use any built-in MIN function.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Minimum value: 16
+Found at index: 4</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('ls-q6')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('ls-q6')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-ls-q6">
+        <strong>Hint</strong>
+        Start: <code>minVal ← myList[0]</code>, <code>minIdx ← 0</code>.<br>
+        Loop from index 1. Inside: <code>IF myList[i] &lt; minVal THEN</code> update both.
+      </div>
+      <div class="sol-box" id="sol-ls-q6">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('ls-q6')">Copy</button></div>
+        <div class="sol-code" id="code-ls-q6">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE i, minVal, minIdx : INTEGER
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+minVal ← myList[0]
+minIdx ← 0
+
+FOR i ← 1 TO 8
+    IF myList[i] < minVal
+    THEN
+        minVal ← myList[i]
+        minIdx ← i
+    ENDIF
+NEXT i
+
+OUTPUT "Minimum value: ", minVal
+OUTPUT "Found at index: ", minIdx</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 3 · BUBBLE SORT
+═══════════════════════════════════════════════════ -->
+<section id="sec-bs" class="section">
+  <div class="sec-head">
+    <h2><em>Bubble Sort</em> — Practice Set</h2>
+    <p>5 questions from basic ascending sort to descending, user input, and string sorting.</p>
+    <div class="level-row">
+      <span class="level lv-easy">Q1–Q2 Starter</span>
+      <span class="level lv-med">Q3–Q5 Core</span>
+    </div>
+  </div>
+
+  <!-- ══ REFERENCE CARD — BUBBLE SORT ══ -->
+  <div class="ref-card">
+    <div class="ref-card-head">
+      <h3>🫧 Reference — Bubble Sort</h3>
+      <div class="ref-pills">
+        <span class="ref-pill" style="border-color:#79b8ff44;color:#79b8ff;">REPEAT…UNTIL</span>
+        <span class="ref-pill" style="border-color:#98c37944;color:#98c379;">swap flag</span>
+        <span class="ref-pill" style="border-color:#f5c84244;color:#f5c842;">3-step swap</span>
+        <span class="ref-pill" style="border-color:#c792ea44;color:#c792ea;">top pointer</span>
+      </div>
+    </div>
+    <div class="ref-body">
+
+      <!-- LEFT: Full algorithm -->
+      <div class="ref-col">
+        <span class="ref-col-title">① Complete bubble sort — ascending order</span>
+        <div class="ref-pre"><span class="rk">DECLARE</span> <span class="ri">myList</span>     : <span class="rk">ARRAY</span>[<span class="rn">0</span>:<span class="rn">8</span>] <span class="rk">OF</span> <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">upperBound</span> : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">lowerBound</span> : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">index</span>      : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">top</span>        : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">temp</span>       : <span class="rk">INTEGER</span>
+<span class="rk">DECLARE</span> <span class="ri">swap</span>       : <span class="rk">BOOLEAN</span>
+
+<span class="ri">upperBound</span> <span class="ro">←</span> <span class="rn">8</span>
+<span class="ri">lowerBound</span> <span class="ro">←</span> <span class="rn">0</span>
+<span class="ri">top</span>        <span class="ro">←</span> <span class="ri">upperBound</span>
+
+<span class="rk">REPEAT</span>
+    <span class="ri">swap</span> <span class="ro">←</span> <span class="rk">FALSE</span>
+    <span class="rk">FOR</span> <span class="ri">index</span> <span class="ro">←</span> <span class="ri">lowerBound</span> <span class="rk">TO</span> <span class="ri">top</span> <span class="ro">-</span> <span class="rn">1</span>
+        <span class="rk">IF</span> <span class="ri">myList</span>[<span class="ri">index</span>] <span class="ro">&gt;</span> <span class="ri">myList</span>[<span class="ri">index</span> <span class="ro">+</span> <span class="rn">1</span>]
+        <span class="rk">THEN</span>
+            <span class="ri">temp</span>                  <span class="ro">←</span> <span class="ri">myList</span>[<span class="ri">index</span>]
+            <span class="ri">myList</span>[<span class="ri">index</span>]         <span class="ro">←</span> <span class="ri">myList</span>[<span class="ri">index</span> <span class="ro">+</span> <span class="rn">1</span>]
+            <span class="ri">myList</span>[<span class="ri">index</span> <span class="ro">+</span> <span class="rn">1</span>]     <span class="ro">←</span> <span class="ri">temp</span>
+            <span class="ri">swap</span>                  <span class="ro">←</span> <span class="rk">TRUE</span>
+        <span class="rk">ENDIF</span>
+    <span class="rk">NEXT</span> <span class="ri">index</span>
+    <span class="ri">top</span> <span class="ro">←</span> <span class="ri">top</span> <span class="ro">-</span> <span class="rn">1</span>
+<span class="rk">UNTIL</span> (<span class="rk">NOT</span> <span class="ri">swap</span>) <span class="rk">OR</span> (<span class="ri">top</span> <span class="ro">=</span> <span class="rn">0</span>)</div>
+
+        <span class="ref-col-title">② Descending sort — change ONE operator only</span>
+        <div class="ref-pre"><span class="rc">// Ascending:  IF myList[index] &gt; myList[index + 1]</span>
+<span class="rc">// Descending: IF myList[index] &lt; myList[index + 1]</span>
+<span class="rc">// Everything else stays exactly the same</span></div>
+
+        <span class="ref-col-title">③ Why the 3-step swap needs temp</span>
+        <div class="ref-pre"><span class="rc">// WITHOUT temp — data is lost!</span>
+<span class="ri">myList</span>[<span class="rn">0</span>] <span class="ro">←</span> <span class="ri">myList</span>[<span class="rn">1</span>]   <span class="rc">// original myList[0] GONE</span>
+<span class="ri">myList</span>[<span class="rn">1</span>] <span class="ro">←</span> <span class="ri">myList</span>[<span class="rn">0</span>]   <span class="rc">// copies myList[1] again!</span>
+
+<span class="rc">// WITH temp — correct 3-step swap</span>
+<span class="ri">temp</span>          <span class="ro">←</span> <span class="ri">myList</span>[<span class="rn">0</span>]   <span class="rc">// step 1: save left</span>
+<span class="ri">myList</span>[<span class="rn">0</span>]    <span class="ro">←</span> <span class="ri">myList</span>[<span class="rn">1</span>]   <span class="rc">// step 2: copy right→left</span>
+<span class="ri">myList</span>[<span class="rn">1</span>]    <span class="ro">←</span> <span class="ri">temp</span>          <span class="rc">// step 3: saved→right</span></div>
+      </div>
+
+      <!-- RIGHT: Variables, rules, trace -->
+      <div class="ref-col">
+        <span class="ref-col-title">④ What each variable does</span>
+        <div class="ref-pre"><span class="ri">top</span>  : <span class="rk">INTEGER</span>  <span class="rc">// last unsorted position (shrinks)</span>
+<span class="ri">index</span>: <span class="rk">INTEGER</span>  <span class="rc">// inner loop — current compare position</span>
+<span class="ri">temp</span> : <span class="rk">INTEGER</span>  <span class="rc">// temporary hold during swap</span>
+<span class="ri">swap</span> : <span class="rk">BOOLEAN</span>  <span class="rc">// was any swap made this pass?</span></div>
+
+        <span class="ref-col-title">⑤ Mini trace — [3, 1, 2] ascending</span>
+        <div class="ref-pre"><span class="rc">// Pass 1: top = 2</span>
+<span class="rc">// index 0: 3 &gt; 1 → swap → [1, 3, 2]  swap=TRUE</span>
+<span class="rc">// index 1: 3 &gt; 2 → swap → [1, 2, 3]  swap=TRUE</span>
+<span class="rc">// top ← 1</span>
+
+<span class="rc">// Pass 2: top = 1</span>
+<span class="rc">// index 0: 1 &gt; 2? NO              swap=FALSE</span>
+<span class="rc">// top ← 0</span>
+
+<span class="rc">// UNTIL (NOT swap) → TRUE → STOP</span>
+<span class="rc">// Result: [1, 2, 3] ✓</span></div>
+
+        <span class="ref-col-title">⑥ Key rules &amp; pitfalls</span>
+        <ul class="ref-rules">
+          <li><span class="ri-icon">✅</span><span><code>swap ← FALSE</code> must be at start of REPEAT (each pass), NOT inside the FOR loop</span></li>
+          <li><span class="ri-icon">✅</span><span><code>top ← top - 1</code> goes AFTER the FOR loop, still inside REPEAT</span></li>
+          <li><span class="ri-icon">✅</span><span>After pass 1: <strong>largest</strong> element is at final position; after pass 2: second-largest; etc.</span></li>
+          <li><span class="ri-icon">✅</span><span>FOR loop runs from <code>lowerBound</code> TO <code>top - 1</code> (not <code>top</code>) to avoid out-of-bounds</span></li>
+          <li><span class="ri-icon">⚠️</span><span>If <code>NOT swap</code> after a full pass → already sorted → loop exits early</span></li>
+          <li><span class="ri-icon">⚠️</span><span>For STRING sort: change only the DECLARE types; comparison logic identical</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BS Q1 -->
+  <div class="q-card" id="bs-q1">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f9e5a;">1</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Basic Bubble Sort — Ascending</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#e8f5ee;color:#1f7a43;border:1px solid #b8dfca;">REPEAT…UNTIL · swap flag</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Implement the full bubble sort on <code>myList</code> [27, 19, 36, 42, 16, 89, 21, 16, 55]. Sort <strong>ascending</strong>. Output the sorted array.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>16 16 19 21 27 36 42 55 89</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('bs-q1')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('bs-q1')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-bs-q1">
+        <strong>Hint</strong>
+        Structure: REPEAT → swap←FALSE → FOR lowerBound TO top-1 → IF &gt; THEN 3-step swap, swap←TRUE → NEXT → top←top-1 → UNTIL (NOT swap) OR (top=0)
+      </div>
+      <div class="sol-box" id="sol-bs-q1">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('bs-q1')">Copy</button></div>
+        <div class="sol-code" id="code-bs-q1">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE upperBound, lowerBound, index, top, temp : INTEGER
+DECLARE swap : BOOLEAN
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+upperBound ← 8
+lowerBound ← 0
+top        ← upperBound
+
+REPEAT
+    swap ← FALSE
+    FOR index ← lowerBound TO top - 1
+        IF myList[index] > myList[index + 1]
+        THEN
+            temp              ← myList[index]
+            myList[index]     ← myList[index + 1]
+            myList[index + 1] ← temp
+            swap              ← TRUE
+        ENDIF
+    NEXT index
+    top ← top - 1
+UNTIL (NOT swap) OR (top = 0)
+
+FOR index ← 0 TO 8
+    OUTPUT myList[index], " "
+NEXT index</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BS Q2 -->
+  <div class="q-card" id="bs-q2">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f9e5a;">2</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Count Passes and Swaps</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#e8f5ee;color:#1f7a43;border:1px solid #b8dfca;">Counters</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Extend Q1 to also count and output the total number of <strong>passes</strong> and total <strong>swaps</strong> made during sorting.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>16 16 19 21 27 36 42 55 89
+Total passes: 8
+Total swaps: 14</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('bs-q2')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('bs-q2')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-bs-q2">
+        <strong>Hint</strong>
+        Add <code>passCount ← 0</code> and <code>swapCount ← 0</code>.<br>
+        Increment <code>passCount</code> after the FOR loop (before UNTIL). Increment <code>swapCount</code> each swap.
+      </div>
+      <div class="sol-box" id="sol-bs-q2">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('bs-q2')">Copy</button></div>
+        <div class="sol-code" id="code-bs-q2">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE upperBound, lowerBound, index, top, temp : INTEGER
+DECLARE passCount, swapCount : INTEGER
+DECLARE swap : BOOLEAN
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+upperBound ← 8
+lowerBound ← 0
+top        ← upperBound
+passCount  ← 0
+swapCount  ← 0
+
+REPEAT
+    swap ← FALSE
+    FOR index ← lowerBound TO top - 1
+        IF myList[index] > myList[index + 1]
+        THEN
+            temp              ← myList[index]
+            myList[index]     ← myList[index + 1]
+            myList[index + 1] ← temp
+            swap              ← TRUE
+            swapCount         ← swapCount + 1
+        ENDIF
+    NEXT index
+    top       ← top - 1
+    passCount ← passCount + 1
+UNTIL (NOT swap) OR (top = 0)
+
+FOR index ← 0 TO 8
+    OUTPUT myList[index], " "
+NEXT index
+OUTPUT ""
+OUTPUT "Total passes: ", passCount
+OUTPUT "Total swaps: ", swapCount</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BS Q3 -->
+  <div class="q-card" id="bs-q3">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f9e5a;">3</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Sort Descending</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">Modified comparison</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Modify Q1 to sort <code>myList</code> in <strong>descending</strong> order (largest first). Only one character in the IF condition needs to change.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>89 55 42 36 27 21 19 16 16</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('bs-q3')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('bs-q3')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-bs-q3">
+        <strong>Hint</strong>
+        Ascending: <code>IF myList[index] &gt; myList[index + 1]</code><br>
+        Descending: <code>IF myList[index] &lt; myList[index + 1]</code> — that's the only change!
+      </div>
+      <div class="sol-box" id="sol-bs-q3">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('bs-q3')">Copy</button></div>
+        <div class="sol-code" id="code-bs-q3">DECLARE myList : ARRAY[0:8] OF INTEGER
+DECLARE upperBound, lowerBound, index, top, temp : INTEGER
+DECLARE swap : BOOLEAN
+
+myList[0] ← 27
+myList[1] ← 19
+myList[2] ← 36
+myList[3] ← 42
+myList[4] ← 16
+myList[5] ← 89
+myList[6] ← 21
+myList[7] ← 16
+myList[8] ← 55
+
+upperBound ← 8
+lowerBound ← 0
+top        ← upperBound
+
+REPEAT
+    swap ← FALSE
+    FOR index ← lowerBound TO top - 1
+        IF myList[index] < myList[index + 1]
+        THEN
+            temp              ← myList[index]
+            myList[index]     ← myList[index + 1]
+            myList[index + 1] ← temp
+            swap              ← TRUE
+        ENDIF
+    NEXT index
+    top ← top - 1
+UNTIL (NOT swap) OR (top = 0)
+
+FOR index ← 0 TO 8
+    OUTPUT myList[index], " "
+NEXT index</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BS Q4 -->
+  <div class="q-card" id="bs-q4">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f9e5a;">4</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Sort User-Inputted Values</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">INPUT · Dynamic</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Ask the user to enter <strong>5 integers</strong> one at a time (array <code>nums</code>, bounds [0:4]). Sort ascending using bubble sort. Output the sorted list.
+      </p>
+      <div class="expected">
+        <strong>Expected Output (inputs: 50, 10, 40, 20, 30)</strong>
+        <pre>Enter 5 numbers:
+Number 1: 50
+Number 2: 10
+Number 3: 40
+Number 4: 20
+Number 5: 30
+Sorted: 10 20 30 40 50</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('bs-q4')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('bs-q4')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-bs-q4">
+        <strong>Hint</strong>
+        Use a FOR loop for input first. Then apply the bubble sort.<br>
+        Set <code>top ← 4</code> (upperBound for 5 elements).
+      </div>
+      <div class="sol-box" id="sol-bs-q4">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('bs-q4')">Copy</button></div>
+        <div class="sol-code" id="code-bs-q4">DECLARE nums : ARRAY[0:4] OF INTEGER
+DECLARE i, top, temp : INTEGER
+DECLARE swap : BOOLEAN
+
+OUTPUT "Enter 5 numbers:"
+FOR i ← 0 TO 4
+    OUTPUT "Number ", i + 1, ": "
+    INPUT nums[i]
+NEXT i
+
+top ← 4
+REPEAT
+    swap ← FALSE
+    FOR i ← 0 TO top - 1
+        IF nums[i] > nums[i + 1]
+        THEN
+            temp       ← nums[i]
+            nums[i]     ← nums[i + 1]
+            nums[i + 1] ← temp
+            swap       ← TRUE
+        ENDIF
+    NEXT i
+    top ← top - 1
+UNTIL (NOT swap) OR (top = 0)
+
+OUTPUT "Sorted: "
+FOR i ← 0 TO 4
+    OUTPUT nums[i], " "
+NEXT i</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BS Q5 -->
+  <div class="q-card" id="bs-q5">
+    <div class="q-header">
+      <div class="q-num" style="background:#2f9e5a;">5</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Sort Strings Alphabetically</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">STRING comparison</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Declare STRING array <code>names</code> (bounds [0:4]): <code>"Zara"</code>, <code>"Ali"</code>, <code>"Mia"</code>, <code>"Ben"</code>, <code>"Sara"</code>. Sort alphabetically (A–Z) using bubble sort. Output the sorted list.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Ali Ben Mia Sara Zara</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('bs-q5')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('bs-q5')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-bs-q5">
+        <strong>Hint</strong>
+        Change: <code>DECLARE names : ARRAY[0:4] OF STRING</code> and <code>DECLARE temp : STRING</code>.<br>
+        String comparison using <code>&gt;</code> works alphabetically. Everything else stays the same.
+      </div>
+      <div class="sol-box" id="sol-bs-q5">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('bs-q5')">Copy</button></div>
+        <div class="sol-code" id="code-bs-q5">DECLARE names : ARRAY[0:4] OF STRING
+DECLARE temp : STRING
+DECLARE i, top : INTEGER
+DECLARE swap : BOOLEAN
+
+names[0] ← "Zara"
+names[1] ← "Ali"
+names[2] ← "Mia"
+names[3] ← "Ben"
+names[4] ← "Sara"
+
+top ← 4
+REPEAT
+    swap ← FALSE
+    FOR i ← 0 TO top - 1
+        IF names[i] > names[i + 1]
+        THEN
+            temp       ← names[i]
+            names[i]     ← names[i + 1]
+            names[i + 1] ← temp
+            swap       ← TRUE
+        ENDIF
+    NEXT i
+    top ← top - 1
+UNTIL (NOT swap) OR (top = 0)
+
+FOR i ← 0 TO 4
+    OUTPUT names[i], " "
+NEXT i</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 4 · FILE HANDLING
+═══════════════════════════════════════════════════ -->
+<section id="sec-fh" class="section">
+  <div class="sec-head">
+    <h2><em>File Handling</em> — Practice Set</h2>
+    <p>5 questions covering WRITE, READ, APPEND, EOF loop, and line counting.</p>
+    <div class="level-row">
+      <span class="level lv-easy">Q1–Q2 Starter</span>
+      <span class="level lv-med">Q3–Q4 Core</span>
+      <span class="level lv-hard">Q5 Stretch</span>
+    </div>
+  </div>
+
+  <!-- ══ REFERENCE CARD — FILE HANDLING ══ -->
+  <div class="ref-card">
+    <div class="ref-card-head">
+      <h3>📁 Reference — File Handling</h3>
+      <div class="ref-pills">
+        <span class="ref-pill" style="border-color:#79b8ff44;color:#79b8ff;">OPEN · CLOSE</span>
+        <span class="ref-pill" style="border-color:#98c37944;color:#98c379;">READFILE · WRITEFILE</span>
+        <span class="ref-pill" style="border-color:#f5c84244;color:#f5c842;">EOF</span>
+        <span class="ref-pill" style="border-color:#c792ea44;color:#c792ea;">APPEND</span>
+      </div>
+    </div>
+    <div class="ref-body">
+
+      <!-- LEFT: Templates -->
+      <div class="ref-col">
+        <span class="ref-col-title">① Write phase template</span>
+        <div class="ref-pre"><span class="rk">DECLARE</span> <span class="ri">myFile</span> : <span class="rk">STRING</span>
+<span class="rk">DECLARE</span> <span class="ri">textLn</span> : <span class="rk">STRING</span>
+
+<span class="ri">myFile</span> <span class="ro">←</span> <span class="rs">"myText.txt"</span>
+<span class="rk">OPEN</span> <span class="ri">myFile</span> <span class="rk">FOR</span> <span class="rk">WRITE</span>
+
+<span class="rk">REPEAT</span>
+    <span class="rk">OUTPUT</span> <span class="rs">"Enter a line (empty to stop): "</span>
+    <span class="rk">INPUT</span> <span class="ri">textLn</span>
+    <span class="rk">IF</span> <span class="ri">textLn</span> <span class="ro">&lt;&gt;</span> <span class="rs">""</span>
+    <span class="rk">THEN</span>
+        <span class="rk">WRITEFILE</span> <span class="ri">myFile</span>, <span class="ri">textLn</span>
+    <span class="kw">ELSE</span>
+        <span class="rk">CLOSEFILE</span> <span class="ri">myFile</span>
+    <span class="rk">ENDIF</span>
+<span class="rk">UNTIL</span> <span class="ri">textLn</span> <span class="ro">=</span> <span class="rs">""</span></div>
+
+        <span class="ref-col-title">② Read phase template</span>
+        <div class="ref-pre"><span class="rk">OPEN</span> <span class="ri">myFile</span> <span class="rk">FOR</span> <span class="rk">READ</span>
+
+<span class="rk">REPEAT</span>
+    <span class="rk">READFILE</span> <span class="ri">myFile</span>, <span class="ri">textLn</span>
+    <span class="rk">OUTPUT</span> <span class="ri">textLn</span>
+<span class="rk">UNTIL</span> <span class="rf">EOF</span>(<span class="ri">myFile</span>)
+
+<span class="rk">CLOSEFILE</span> <span class="ri">myFile</span></div>
+
+        <span class="ref-col-title">③ Append phase template</span>
+        <div class="ref-pre"><span class="rc">// Keeps existing content — adds to the END</span>
+<span class="rk">OPEN</span> <span class="ri">myFile</span> <span class="rk">FOR</span> <span class="rk">APPEND</span>
+<span class="rk">WRITEFILE</span> <span class="ri">myFile</span>, <span class="rs">"New line"</span>
+<span class="rk">CLOSEFILE</span> <span class="ri">myFile</span></div>
+
+        <span class="ref-col-title">④ Count lines while reading</span>
+        <div class="ref-pre"><span class="ri">lineNum</span> <span class="ro">←</span> <span class="rn">0</span>
+
+<span class="rk">OPEN</span> <span class="ri">myFile</span> <span class="rk">FOR</span> <span class="rk">READ</span>
+<span class="rk">REPEAT</span>
+    <span class="rk">READFILE</span> <span class="ri">myFile</span>, <span class="ri">textLn</span>
+    <span class="ri">lineNum</span> <span class="ro">←</span> <span class="ri">lineNum</span> <span class="ro">+</span> <span class="rn">1</span>
+    <span class="rk">OUTPUT</span> <span class="ri">lineNum</span>, <span class="rs">". "</span>, <span class="ri">textLn</span>
+<span class="rk">UNTIL</span> <span class="rf">EOF</span>(<span class="ri">myFile</span>)
+<span class="rk">CLOSEFILE</span> <span class="ri">myFile</span>
+
+<span class="rk">OUTPUT</span> <span class="rs">"Total lines: "</span>, <span class="ri">lineNum</span></div>
+      </div>
+
+      <!-- RIGHT: Commands + rules -->
+      <div class="ref-col">
+        <span class="ref-col-title">⑤ All file commands at a glance</span>
+        <table class="mode-table">
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td>OPEN f FOR READ</td><td>Open existing — read only</td></tr>
+          <tr><td>OPEN f FOR WRITE</td><td>Create/overwrite — ⚠️ clears file</td></tr>
+          <tr><td>OPEN f FOR APPEND</td><td>Open existing — add to end ✅</td></tr>
+          <tr><td>READFILE f, v</td><td>Read one line into STRING v</td></tr>
+          <tr><td>WRITEFILE f, v</td><td>Write STRING v as one line</td></tr>
+          <tr><td>CLOSEFILE f</td><td>Close — always do this!</td></tr>
+          <tr><td>EOF(f)</td><td>TRUE when no more lines</td></tr>
+        </table>
+
+        <span class="ref-col-title">⑥ Mode comparison</span>
+        <table class="mode-table">
+          <tr><th>Mode</th><th>Existing data</th><th>Safe?</th><th>Python</th></tr>
+          <tr><td>READ</td><td>Unchanged</td><td class="safe">✅ Read only</td><td>"r"</td></tr>
+          <tr><td>WRITE</td><td class="warn">⚠️ Deleted!</td><td class="warn">⚠️ Overwrites</td><td>"w"</td></tr>
+          <tr><td>APPEND</td><td>Preserved</td><td class="safe">✅ Safe</td><td>"a"</td></tr>
+        </table>
+
+        <span class="ref-col-title">⑦ The 5 golden rules</span>
+        <ul class="ref-rules">
+          <li><span class="ri-icon">1️⃣</span><span>Always <strong>OPEN</strong> before reading/writing. Always <strong>CLOSEFILE</strong> when done.</span></li>
+          <li><span class="ri-icon">2️⃣</span><span>Variables used with READFILE / WRITEFILE <strong>must be STRING type</strong></span></li>
+          <li><span class="ri-icon">3️⃣</span><span>Use <code>REPEAT…UNTIL EOF(myFile)</code> to read — never a FOR loop</span></li>
+          <li><span class="ri-icon">4️⃣</span><span>Cannot read AND write simultaneously — close first, then reopen</span></li>
+          <li><span class="ri-icon">5️⃣</span><span>WRITE deletes all existing content — use APPEND to preserve data</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FH Q1 -->
+  <div class="q-card" id="fh-q1">
+    <div class="q-header">
+      <div class="q-num" style="background:#8b2fc8;">1</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Write Three Lines to a File</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#f0e8f8;color:#6a1fa0;border:1px solid #d0b0f0;">WRITE · CLOSEFILE</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Save three hard-coded names to <code>"students.txt"</code>: <code>"Ahmad"</code>, <code>"Sara"</code>, <code>"Tom"</code>. Output a confirmation message after writing.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>File written successfully.</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('fh-q1')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('fh-q1')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-fh-q1">
+        <strong>Hint</strong>
+        1. DECLARE myFile : STRING and line : STRING<br>
+        2. myFile ← "students.txt"<br>
+        3. OPEN → assign to line → WRITEFILE (repeat 3×) → CLOSEFILE
+      </div>
+      <div class="sol-box" id="sol-fh-q1">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('fh-q1')">Copy</button></div>
+        <div class="sol-code" id="code-fh-q1">DECLARE myFile : STRING
+DECLARE line : STRING
+
+myFile ← "students.txt"
+OPEN myFile FOR WRITE
+
+line ← "Ahmad"
+WRITEFILE myFile, line
+
+line ← "Sara"
+WRITEFILE myFile, line
+
+line ← "Tom"
+WRITEFILE myFile, line
+
+CLOSEFILE myFile
+OUTPUT "File written successfully."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FH Q2 -->
+  <div class="q-card" id="fh-q2">
+    <div class="q-header">
+      <div class="q-num" style="background:#8b2fc8;">2</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Read All Lines from a File</div>
+        <div class="q-meta"><span class="badge lv-easy">Starter</span><span class="badge" style="background:#f0e8f8;color:#6a1fa0;border:1px solid #d0b0f0;">READ · EOF · REPEAT</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Write Q1 AND then immediately read and output every line using a <strong>REPEAT…UNTIL EOF</strong> loop.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Ahmad
+Sara
+Tom</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('fh-q2')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('fh-q2')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-fh-q2">
+        <strong>Hint</strong>
+        After CLOSEFILE from writing: OPEN FOR READ → REPEAT → READFILE → OUTPUT → UNTIL EOF(myFile) → CLOSEFILE
+      </div>
+      <div class="sol-box" id="sol-fh-q2">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('fh-q2')">Copy</button></div>
+        <div class="sol-code" id="code-fh-q2">DECLARE myFile : STRING
+DECLARE line : STRING
+
+myFile ← "students.txt"
+
+OPEN myFile FOR WRITE
+WRITEFILE myFile, "Ahmad"
+WRITEFILE myFile, "Sara"
+WRITEFILE myFile, "Tom"
+CLOSEFILE myFile
+
+OPEN myFile FOR READ
+REPEAT
+    READFILE myFile, line
+    OUTPUT line
+UNTIL EOF(myFile)
+CLOSEFILE myFile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FH Q3 -->
+  <div class="q-card" id="fh-q3">
+    <div class="q-header">
+      <div class="q-num" style="background:#8b2fc8;">3</div>
+      <div class="q-title-wrap">
+        <div class="q-title">User Input to File (Textbook Algorithm)</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">Empty string sentinel</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Write the full textbook algorithm (Section 10.3): keep asking for text, stop on empty string, save to <code>"myText.txt"</code>. Then read and display the file.
+      </p>
+      <div class="expected">
+        <strong>Expected Output (inputs: "Hello", "World", "")</strong>
+        <pre>Please enter a line of text: Hello
+Please enter a line of text: World
+Please enter a line of text: 
+The file contains these lines of text:
+Hello
+World</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('fh-q3')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('fh-q3')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-fh-q3">
+        <strong>Hint</strong>
+        WRITE phase: REPEAT → INPUT → IF textLn &lt;&gt; "" THEN WRITEFILE ELSE CLOSEFILE → UNTIL textLn = ""<br>
+        READ phase: OPEN FOR READ → REPEAT → READFILE → OUTPUT → UNTIL EOF → CLOSEFILE
+      </div>
+      <div class="sol-box" id="sol-fh-q3">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('fh-q3')">Copy</button></div>
+        <div class="sol-code" id="code-fh-q3">DECLARE textLn : STRING
+DECLARE myFile : STRING
+
+myFile ← "myText.txt"
+OPEN myFile FOR WRITE
+
+REPEAT
+    OUTPUT "Please enter a line of text: "
+    INPUT textLn
+    IF textLn <> ""
+    THEN
+        WRITEFILE myFile, textLn
+    ELSE
+        CLOSEFILE myFile
+    ENDIF
+UNTIL textLn = ""
+
+OUTPUT "The file contains these lines of text:"
+OPEN myFile FOR READ
+REPEAT
+    READFILE myFile, textLn
+    OUTPUT textLn
+UNTIL EOF(myFile)
+CLOSEFILE myFile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FH Q4 -->
+  <div class="q-card" id="fh-q4">
+    <div class="q-header">
+      <div class="q-num" style="background:#8b2fc8;">4</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Append to an Existing File</div>
+        <div class="q-meta"><span class="badge lv-med">Core</span><span class="badge" style="background:#fff3e0;color:#b86e00;border:1px solid #f5d08c;">APPEND mode</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Three-phase program:<br>
+        1. WRITE <code>"Ahmad"</code>, <code>"Sara"</code>, <code>"Tom"</code> to file<br>
+        2. APPEND <code>"Leila"</code> and <code>"Raj"</code><br>
+        3. READ and output all 5 names
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Ahmad
+Sara
+Tom
+Leila
+Raj</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('fh-q4')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('fh-q4')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-fh-q4">
+        <strong>Hint</strong>
+        After CLOSEFILE from WRITE: reopen with <code>OPEN myFile FOR APPEND</code>.<br>
+        APPEND adds to the END without deleting existing content.
+      </div>
+      <div class="sol-box" id="sol-fh-q4">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('fh-q4')">Copy</button></div>
+        <div class="sol-code" id="code-fh-q4">DECLARE myFile : STRING
+DECLARE line : STRING
+
+myFile ← "students.txt"
+
+// Phase 1: Write original names
+OPEN myFile FOR WRITE
+WRITEFILE myFile, "Ahmad"
+WRITEFILE myFile, "Sara"
+WRITEFILE myFile, "Tom"
+CLOSEFILE myFile
+
+// Phase 2: Append new names
+OPEN myFile FOR APPEND
+WRITEFILE myFile, "Leila"
+WRITEFILE myFile, "Raj"
+CLOSEFILE myFile
+
+// Phase 3: Read all names
+OPEN myFile FOR READ
+REPEAT
+    READFILE myFile, line
+    OUTPUT line
+UNTIL EOF(myFile)
+CLOSEFILE myFile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FH Q5 -->
+  <div class="q-card" id="fh-q5">
+    <div class="q-header">
+      <div class="q-num" style="background:#8b2fc8;">5</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Count and Number Lines</div>
+        <div class="q-meta"><span class="badge lv-hard">Stretch</span><span class="badge" style="background:#fce8e6;color:#a02020;border:1px solid #f0b8b2;">Counter · EOF</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Write 5 subjects to <code>"subjects.txt"</code>: <code>"Maths"</code>, <code>"Science"</code>, <code>"English"</code>, <code>"CS"</code>, <code>"History"</code>.<br>
+        Read back and output each line with a line number prefix, then output the total count.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>1. Maths
+2. Science
+3. English
+4. CS
+5. History
+Total lines: 5</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn hint-btn" onclick="toggleHint('fh-q5')">💡 Show Hint</button>
+        <button class="tog-btn sol-btn" onclick="toggleSol('fh-q5')">✓ Model Answer</button>
+      </div>
+      <div class="hint-box" id="hint-fh-q5">
+        <strong>Hint</strong>
+        Declare <code>lineNum : INTEGER ← 0</code> before the read loop.<br>
+        Inside REPEAT: <code>lineNum ← lineNum + 1</code>, then <code>OUTPUT lineNum, ". ", line</code>
+      </div>
+      <div class="sol-box" id="sol-fh-q5">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('fh-q5')">Copy</button></div>
+        <div class="sol-code" id="code-fh-q5">DECLARE myFile : STRING
+DECLARE line : STRING
+DECLARE lineNum : INTEGER
+
+myFile ← "subjects.txt"
+
+OPEN myFile FOR WRITE
+WRITEFILE myFile, "Maths"
+WRITEFILE myFile, "Science"
+WRITEFILE myFile, "English"
+WRITEFILE myFile, "CS"
+WRITEFILE myFile, "History"
+CLOSEFILE myFile
+
+lineNum ← 0
+OPEN myFile FOR READ
+REPEAT
+    READFILE myFile, line
+    lineNum ← lineNum + 1
+    OUTPUT lineNum, ". ", line
+UNTIL EOF(myFile)
+CLOSEFILE myFile
+
+OUTPUT "Total lines: ", lineNum</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 5 · MIXED CHALLENGE
+═══════════════════════════════════════════════════ -->
+<section id="sec-mixed" class="section">
+  <div class="sec-head">
+    <h2><em>Mixed Challenges</em> — Exam-Style</h2>
+    <p>Questions combining multiple topics — matching Cambridge 9618 exam question style.</p>
+    <div class="level-row">
+      <span class="level lv-hard">Exam-level</span>
+      <span class="level lv-ext">Extension</span>
+    </div>
+  </div>
+
+  <!-- MX Q1 -->
+  <div class="q-card" id="mx-q1">
+    <div class="q-header">
+      <div class="q-num" style="background:#b86e00;">M1</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Input → Sort → Search → Save to File</div>
+        <div class="q-meta"><span class="badge lv-hard">Exam Style</span><span class="badge" style="background:#fce8e6;color:#a02020;border:1px solid #f0b8b2;">Sort + Search + File</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        Write a complete program that:<br>
+        1. Asks the user to enter <strong>6 integers</strong> into array <code>nums[0:5]</code><br>
+        2. Sorts them <strong>ascending</strong> using bubble sort<br>
+        3. Asks for a value to <strong>search</strong> (linear search with found flag)<br>
+        4. Saves the sorted array to <code>"sorted.txt"</code> (one number per line)<br>
+        5. Reads and displays the file contents
+      </p>
+      <div class="req-list">
+        <strong>You must use</strong>
+        <ul>
+          <li>Bubble sort with swap flag and REPEAT…UNTIL</li>
+          <li>Linear search with found BOOLEAN and REPEAT…UNTIL</li>
+          <li>OPEN FOR WRITE · WRITEFILE · CLOSEFILE</li>
+          <li>OPEN FOR READ · READFILE · UNTIL EOF</li>
+        </ul>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn sol-btn" onclick="toggleSol('mx-q1')">✓ Model Answer</button>
+      </div>
+      <div class="sol-box" id="sol-mx-q1">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('mx-q1')">Copy</button></div>
+        <div class="sol-code" id="code-mx-q1">DECLARE nums : ARRAY[0:5] OF INTEGER
+DECLARE i, top, temp, searchItem, foundAt : INTEGER
+DECLARE swap, found : BOOLEAN
+DECLARE myFile, line : STRING
+
+// 1. Input
+FOR i ← 0 TO 5
+    OUTPUT "Number ", i + 1, ": "
+    INPUT nums[i]
+NEXT i
+
+// 2. Bubble Sort — ascending
+top ← 5
+REPEAT
+    swap ← FALSE
+    FOR i ← 0 TO top - 1
+        IF nums[i] > nums[i + 1]
+        THEN
+            temp       ← nums[i]
+            nums[i]     ← nums[i + 1]
+            nums[i + 1] ← temp
+            swap       ← TRUE
+        ENDIF
+    NEXT i
+    top ← top - 1
+UNTIL (NOT swap) OR (top = 0)
+
+// 3. Linear Search
+OUTPUT "Enter value to search for: "
+INPUT searchItem
+
+found   ← FALSE
+i       ← 0
+foundAt ← -1
+
+REPEAT
+    IF nums[i] = searchItem
+    THEN
+        found   ← TRUE
+        foundAt ← i
+    ENDIF
+    i ← i + 1
+UNTIL (found = TRUE) OR (i > 5)
+
+IF found
+THEN
+    OUTPUT "Found at index: ", foundAt
+ELSE
+    OUTPUT "Not found"
+ENDIF
+
+// 4. Save sorted array to file
+myFile ← "sorted.txt"
+OPEN myFile FOR WRITE
+FOR i ← 0 TO 5
+    line ← STRING(nums[i])
+    WRITEFILE myFile, line
+NEXT i
+CLOSEFILE myFile
+
+// 5. Read and display file
+OUTPUT "Sorted file contents:"
+OPEN myFile FOR READ
+REPEAT
+    READFILE myFile, line
+    OUTPUT line
+UNTIL EOF(myFile)
+CLOSEFILE myFile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MX Q2 -->
+  <div class="q-card" id="mx-q2">
+    <div class="q-header">
+      <div class="q-num" style="background:#b86e00;">M2</div>
+      <div class="q-title-wrap">
+        <div class="q-title">Class Register — 2D BOOLEAN + Search</div>
+        <div class="q-meta"><span class="badge lv-ext">Extension</span><span class="badge" style="background:#f0e8f8;color:#6a1fa0;border:1px solid #d0b0f0;">2D Array + BOOLEAN + Search</span></div>
+      </div>
+    </div>
+    <div class="q-body">
+      <p class="q-task">
+        A class register stores 4 students' attendance over 3 days.<br>
+        Use a 2D BOOLEAN array <code>attend[0:3, 0:2]</code> and STRING array <code>names[0:3]</code>.<br><br>
+        Attendance (TRUE = present):<br>
+        Ali: TRUE, FALSE, TRUE · Sara: TRUE, TRUE, TRUE · Tom: FALSE, TRUE, FALSE · Mia: TRUE, TRUE, FALSE<br><br>
+        Output each student's total days present, then output who has <strong>perfect attendance</strong>.
+      </p>
+      <div class="expected">
+        <strong>Expected Output</strong>
+        <pre>Ali: 2 day(s) present
+Sara: 3 day(s) present
+Tom: 1 day(s) present
+Mia: 2 day(s) present
+Perfect attendance: Sara</pre>
+      </div>
+      <div class="toggle-row">
+        <button class="tog-btn sol-btn" onclick="toggleSol('mx-q2')">✓ Model Answer</button>
+      </div>
+      <div class="sol-box" id="sol-mx-q2">
+        <div class="sol-header"><span class="sol-label">Model Answer</span><button class="copy-btn" onclick="copyCode('mx-q2')">Copy</button></div>
+        <div class="sol-code" id="code-mx-q2">DECLARE attend : ARRAY[0:3, 0:2] OF BOOLEAN
+DECLARE names : ARRAY[0:3] OF STRING
+DECLARE r, c, dayCount : INTEGER
+
+names[0] ← "Ali"
+names[1] ← "Sara"
+names[2] ← "Tom"
+names[3] ← "Mia"
+
+attend[0, 0] ← TRUE
+attend[0, 1] ← FALSE
+attend[0, 2] ← TRUE
+attend[1, 0] ← TRUE
+attend[1, 1] ← TRUE
+attend[1, 2] ← TRUE
+attend[2, 0] ← FALSE
+attend[2, 1] ← TRUE
+attend[2, 2] ← FALSE
+attend[3, 0] ← TRUE
+attend[3, 1] ← TRUE
+attend[3, 2] ← FALSE
+
+FOR r ← 0 TO 3
+    dayCount ← 0
+    FOR c ← 0 TO 2
+        IF attend[r, c] = TRUE
+        THEN
+            dayCount ← dayCount + 1
+        ENDIF
+    NEXT c
+    OUTPUT names[r], ": ", dayCount, " day(s) present"
+    IF dayCount = 3
+    THEN
+        OUTPUT "Perfect attendance: ", names[r]
+    ENDIF
+NEXT r</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<div id="copy-toast">✓ Copied to clipboard!</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleHint(id) {
+  document.getElementById('hint-' + id).classList.toggle('open');
+}
+
+function toggleSol(id) {
+  document.getElementById('sol-' + id).classList.toggle('open');
+}
+
+function copyCode(id) {
+  const el = document.getElementById('code-' + id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  });
+}
+</script>
+</body>
+</html>
